@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 16px;
+            /* border: none; */
+            border-radius: 5px;
+            color: #252323;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #546CF3;
+        }
+
+        input:hover {
+            border-color: #546CF3;
+        }
+
+
+
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            background-color: #546CF3;
+            border: none;
+            border-radius: 5px;
+            color: white;
+        }
+
+        .bgOvr {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 300px;
+            margin: auto;
+            padding-top: 50px;
+        }
+
+        p {
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .box {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            /* border: 1px solid #546CF3; */
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #FAF9F9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bgOvr">
+
+        <div class="box">
+            <p> Generate Random number from 0 and 10 </p>
+            <input type="text" id="inputag"> <button onclick="guessNumb ()"> Guess Number</button>
+
+            <h1 class="h1Tag"> </h1>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
+
+<script>
+
+    function guessNumb() {
+        const inputag = document.getElementById('inputag')
+        const h1Tag = document.querySelector('.h1Tag')
+        
+        // Generate random number between 0 and 10
+        const randomNum = Math.floor(Math.random() * 11); // 0 to 10
+        console.log(randomNum);
+
+        if (inputag.value == randomNum) {
+            h1Tag.innerHTML = 'You guessed it right! The number is ' + randomNum;
+            h1Tag.style.color = 'green';
+
+        } else {
+            h1Tag.innerHTML = 'Wrong guess! The number was ' + randomNum;
+            h1Tag.style.color = 'red';
+
+        }
+        
+    }
+
+
+
+
+
+
+</script>
